@@ -58,6 +58,7 @@ Because core production repositories are proprietary, I publish clean-room **Arc
 
 - **[`svm-kinetic-compliance-adr`](https://github.com/DanRows/svm-kinetic-compliance-adr)** — Formal ADRs, state machines, and Compute Unit (CU) budget models for SPL Token-2022 Transfer Hooks, Atomic DvP, and anti-double-claim dividend guards on Solana.
 - **[`rust-wasm-ui-systems-bench`](https://github.com/DanRows/rust-wasm-ui-systems-bench)** — Reproducible synthetic benchmarks and architectural playbooks for Rust/WASM bundle dieting, strict CSP without `unsafe-eval`, and zero-panic reactive UI design.
+- **[`h3-hexagonal-geofence-bench`](https://github.com/DanRows/h3-hexagonal-geofence-bench)** — Clean-room Rust crate applying Hexagonal Architecture over Uber H3 (Resolution 9) + lock-free `DashMap` for 2D/vertical-envelope conflict detection and sub-microsecond point lookups.
 - **Technical Deep Dives on Medium ([`@dan.rsnr`](https://medium.com/@dan.rsnr))** — Long-form engineering essays on Rust systems architecture, Solana Token-2022 mechanics, and WASM frontend engineering.
 
 ---
