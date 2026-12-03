@@ -1,115 +1,65 @@
-<div align="center">
+### Dan Rows — Principal Systems Architect · Rust · Distributed Systems · Solana VM · WebAssembly
 
-# 👋 Hi, I'm Daniel Rosner
-### **Systems & Blockchain Architect | Full-Stack Rust & Distributed Infrastructure Engineer**
+Architecting deterministic, compliance-enforced financial infrastructure and zero-JS reactive web runtimes in **Rust**.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/daniel-rosner/)
-[![X (Twitter)](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/_DanRows_)
-[![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@dan.rsnr)
-[![GitHub](https://img.shields.io/badge/GitHub-DanRows-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DanRows)
+Currently leading architecture and core systems engineering for **Fission Engine** (institutional Real-World Asset tokenization & settlement infrastructure) and **Titan V3** (a type-safe Rust/WASM reactive UI framework).
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/Solana-9945FF?style=flat-square&logo=solana&logoColor=white" alt="Solana" />
-  <img src="https://img.shields.io/badge/Anchor-00D4AA?style=flat-square&logo=anchor&logoColor=white" alt="Anchor" />
-  <img src="https://img.shields.io/badge/Token--2022-14F195?style=flat-square&logo=solana&logoColor=black" alt="Token-2022" />
-  <img src="https://img.shields.io/badge/WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white" alt="WASM" />
-  <img src="https://img.shields.io/badge/Actix--Web-000000?style=flat-square&logo=rust&logoColor=white" alt="Actix-Web" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-</p>
-
-</div>
+[![Medium](https://img.shields.io/badge/Technical_Writing-@dan.rsnr-12100E?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@dan.rsnr)
+[![Rust](https://img.shields.io/badge/Core_Stack-Rust_%7C_WASM_%7C_SVM-93450a?style=flat-square&logo=rust&logoColor=white)]()
 
 ---
 
-## ⚡ About Me
+### Architectural Scope
 
-I am a self-taught **Systems & Blockchain Architect** with **20+ years of software engineering experience**, specializing in mission-critical financial platforms, high-throughput distributed systems, and distributed ledger technology.
+My work focuses on eliminating entire classes of runtime, concurrency, and settlement failures through static typing, deterministic state machines, and defense-in-depth boundaries across three execution layers:
 
-My engineering ethos is rooted in **end-to-end type safety, zero-compromise security, and institutional-grade density**: from Solana VM (SVM) smart contracts and cryptographic identity layers to asynchronous Actix/Tokio microservices and WebAssembly-driven command cockpits. I bridge deep domain expertise in financial regulations, cryptographic compliance, and real-time computing to turn complex architectural challenges into deterministic, rock-solid software.
+```mermaid
+flowchart LR
+    subgraph Client["Edge / Browser Runtime (Rust → WASM)"]
+        UI["Titan V3 Reactive Engine\nZero-JS-Framework · Strict CSP\nTyped Layout & A11y Primitives"]
+    end
 
-- 🦀 **End-to-End Rust Ecosystem:** Architect of multi-tier codebases spanning **~200,000 LOC in pure Rust** across backend microservices, custom WASM UI suites, and Solana SVM programs.
-- ⛓️ **Institutional RWA on Solana:** Specialist in **Solana Token-2022 extensions** (synchronous on-chain Transfer Hooks, Permanent Delegates, Default Frozen ATAs), non-custodial **DvP (Delivery vs. Payment)** settlement escrows, and **Merkle-tree yield distribution engines**.
-- 🏛️ **Bespoke UI & WebAssembly:** Creator of **Titan V3**, a zero-CSS-framework, type-safe UI architecture built in Rust → WASM with custom WebGL 3D rendering and financial charting engines.
-- 🗺️ **High-Precision Spatial Computing:** Architect of **Oxydryl**, a hermetic spatial telemetry and geofencing engine utilizing Uber's **H3 hierarchical hexagonal spatial index** for physical asset verification and payment anomaly detection.
-- 🧠 **Native AI & Cognitive Systems:** Implementation of declarative self-reflective reasoning (**DSR / DSPy paradigms**) in pure Rust for automated legal contract auditing, treasury runbooks, and compliance risk scoring.
-- 🔬 **Quantitative & Deep Tech R&D:** GPU-accelerated algorithmic trading engines, real-time market anomaly analyzers, and quantum computing simulations (**Qiskit**).
+    subgraph Control["Distributed Control Plane (Rust Async)"]
+        SEC["Guardian Security Layer\nFail-Closed · Multiplexed Redis\nBounded Rate-Limiting"]
+        GEO["−OH Oxydryl Spatial Engine\nHexagonal H3 Index · Lock-Free Cache\nGeometric Conflict Guard"]
+        LEDGER["Deterministic Ledger\nFixed-Point Decimal · FOR UPDATE\nAnti-Replay Invariants"]
+    end
 
----
+    subgraph Chain["On-Chain Settlement Layer (Solana VM)"]
+        HOOK["SPL Token-2022 Transfer Hooks\nSynchronous Kinetic Compliance\nExtraAccountMetaList Resolution"]
+        DVP["Atomic DvP & Yield Escrow\nRemaining-Accounts Forwarding\nRecord-Date & Merkle Pull-Claim"]
+    end
 
-## 🚀 Featured Projects & Architecture
-
-### ⚛️ [Fission Engine](https://github.com/DanRows/Fission-Engine)
-**Regulated Institutional RWA (Real World Asset) Tokenization & Settlement Infrastructure**
-- Architected an institutional B2B white-label platform converting physical assets (real estate, private debt, agricultural equipment, infrastructure) into regulated digital trusts settled on Solana.
-- Implemented **on-chain compliance via Token-2022 Transfer Hooks**, enforcing automated, VM-level KYC/AML validation on every single transaction before state mutation.
-- Built non-custodial **DvP (Delivery vs. Payment) atomic escrow programs** and Merkle-proof yield distribution engines with automated 5% protocol fee splitting.
-- Designed a high-throughput **Actix-web + Diesel ORM + PostgreSQL** backend with strict Segregation of Duties (SOD) matrices, Dual-Approval desks, and Attribute-Based Access Control (**Guardian**).
-
-### 🏛️ Titan V3
-**Type-Safe UI Framework & Design System in Rust & WebAssembly**
-- Built an institutional-grade, zero-CSS-framework UI suite composed of **12 modular Rust crates** running on **Dioxus + WebAssembly**.
-- Features typed design token systems (*Obsidian Ledger* & *Sovereign Light*), reactive form validators (`titan_validation`), financial charting suites (`titan_charts`), and WebGL 3D views (`titan_three`).
-
-### 🗺️ -OH Oxydryl
-**Hermetic H3 Spatial Engine & Geofencing Suite**
-- Developed a high-performance spatial indexing engine leveraging **Uber H3 (Resolution 9 parcel-scale hexagons)** with concurrent `DashMap` storage.
-- Enables real-time polygon boundary enforcement, dynamic geofence enter/exit telemetry, and spatial anomaly screening for capital movements.
-
-### 🛡️ Guardian & Argos-ID
-**Zero-Trust Security Perimeter & Cryptographic Identity**
-- Engineered a default-deny positive security model with hot-reloadable ABAC policy enforcement and mTLS banking integrations.
-- Integrated privacy-preserving identity verification with cryptographic signatures and Zero-Knowledge Proof (ZKP) onboarding.
-
-### 🤖 Trading Intelligence Bureau (TIB) & The Money Machine
-**Quantitative Market Intelligence & Financial Automation**
-- **TIB:** Sub-second market intelligence and order-book anomaly detection engine optimized for modern GPU architectures.
-- **The Money Machine:** Python-driven algorithmic asset allocation, execution strategy orchestration, and automated risk management.
+    UI <-->|"Typed API · Strict CSP\nNo unsafe-eval"| SEC
+    SEC --> LEDGER
+    SEC --> GEO
+    LEDGER <-->|"Redundant RPC Failover\nDeterministic Error Classification"| DVP
+    DVP -->|"CPI Enforcement"| HOOK
+```
 
 ---
 
-## 🛠️ Technical Arsenal
+### Engineering Problems I Solve
 
-| Domain | Technologies & Capabilities |
-| :--- | :--- |
-| **Core Languages** | **Rust**, **Python**, **Go**, **TypeScript / JavaScript**, **Solidity**, **SQL** |
-| **Blockchain & SVM** | **Solana VM (Anchor 0.30+, Token-2022, Transfer Hooks, DvP Escrows)**, Ethereum (EVM, Hardhat), Cosmos SDK, Agoric |
-| **Backend & Distributed Systems** | **Actix-web**, **Axum**, **Tokio**, **Diesel ORM**, **PostgreSQL**, **Redis**, **FastAPI**, **Gin**, **Nest.js**, gRPC |
-| **Security & Compliance** | **ABAC / RBAC (Guardian)**, **Segregation of Duties (SOD)**, mTLS Banking Rails (BCRA/Coelsa), Zero-Knowledge Proofs (ZKP) |
-| **Spatial & Geofencing** | **Uber H3 Spatial Index (H3o)**, Geofencing Telemetry, GeoJSON Polygon Processing, Spatial Anomaly Scoring |
-| **Frontend & WASM** | **WebAssembly (WASM)**, **Dioxus**, **Titan V3 Framework**, WebGL, React, Next.js |
-| **AI & Cognitive Systems** | **Declarative Self-Reflective Reasoning (DSRs / DSPy in Rust)**, LLM Observability & PII Redaction, Automated Legal Audits |
-| **DevOps & Infrastructure** | **Docker**, **Kubernetes**, **GitHub Actions**, AWS, GCP, Linux (Ubuntu/WSL2/Mint) |
-| **Deep Tech & Quantitative** | **Qiskit** (Quantum Simulation), CUDA/GPU Acceleration, High-Frequency Trading & Order-Book Analytics |
+- **Synchronous On-Chain Compliance & Atomic Settlement (Solana VM / SPL Token-2022):**
+  Designing transfer-level compliance hooks that enforce identity tiers, jurisdictional policies, lockup windows, and transfer caps directly inside the token execution path—paired with atomic Delivery-vs-Payment (DvP) escrow flows and record-date guards against dividend double-claiming.
+- **Pure-Rust WebAssembly UI Runtimes (`Titan V3`):**
+  Building high-density institutional interfaces compiled to WASM without JavaScript frameworks or utility-class string soup. Focus on strict Content Security Policy (zero `unsafe-eval`), panic-free overlay/accessibility primitives (WCAG 2.1 AA), logical-CSS RTL localization across 9 languages, and aggressive WASM binary optimization.
+- **High-Concurrency Geospatial Indexing (`−OH Oxydryl`):**
+  Applying Hexagonal Architecture (*Ports & Adapters*) over Uber's **H3** hierarchical grid (parcel-scale resolution) backed by lock-free in-memory indexes (`DashMap`) hydrated from relational storage to enforce geometric exclusivity and real-time geofence anomaly detection.
+- **Financial-Grade Backend Determinism & Resilience:**
+  Zero floating-point (`f64`) arithmetic in financial paths (strict fixed-point `Decimal`), pessimistic row locking with partial unique anti-replay indexes, fail-closed authentication/RBAC boundaries, direct binary decoding of on-chain pull oracles, and resilient RPC routing.
 
 ---
 
-## 📐 Engineering Principles
+### Public Architecture Artifacts & Writing
 
-1. **If it compiles, it behaves:** Using Rust’s expressive type system and strict invariant modeling to eliminate entire categories of runtime errors before deployment.
-2. **Security by Construction:** Zero-trust architecture, strict segregation of duties (SOD), default-deny routing, and synchronous VM-level validation before capital moves.
-3. **Deterministic & Auditable State:** Finite state machines (FSM), immutable transaction event logs, and Merkle proofs for all critical asset lifecycle transitions.
-4. **Operate Density over Ornamentation:** Designing high-density, sub-millisecond operator cockpits focused on rapid situational awareness, clarity, and zero runtime latency.
+Because core production repositories are proprietary, I publish clean-room **Architecture Decision Records (ADRs)**, **formal threat models**, and **synthetic performance benchmarks** derived from real production constraints:
 
----
-
-## 📖 Publications & Insights
-
-I write about systems architecture, Solana VM engineering, full-stack Rust, and RWA tokenization:
-- ✍️ **Medium:** [medium.com/@dan.rsnr](https://medium.com/@dan.rsnr)
+- **[`svm-kinetic-compliance-adr`](https://github.com/DanRows/svm-kinetic-compliance-adr)** — Formal ADRs, state machines, and Compute Unit (CU) budget models for SPL Token-2022 Transfer Hooks, Atomic DvP, and anti-double-claim dividend guards on Solana.
+- **[`rust-wasm-ui-systems-bench`](https://github.com/DanRows/rust-wasm-ui-systems-bench)** — Reproducible synthetic benchmarks and architectural playbooks for Rust/WASM bundle dieting, strict CSP without `unsafe-eval`, and zero-panic reactive UI design.
+- **Technical Deep Dives on Medium ([`@dan.rsnr`](https://medium.com/@dan.rsnr))** — Long-form engineering essays on Rust systems architecture, Solana Token-2022 mechanics, and WASM frontend engineering.
 
 ---
 
-## 📬 Let's Connect
-
-Open to discussing distributed systems architecture, Solana Token-2022, RWA tokenization, or deep-tech engineering:
-
-- 💼 **LinkedIn:** [Daniel Rosner](https://www.linkedin.com/in/daniel-rosner/)
-- 🐦‍⬛ **X:** [@_DanRows_](https://x.com/_DanRows_)
-
-<div align="center">
-  <sub>Engineered with precision, type safety, and zero-compromise security ⚡</sub>
-</div>
+> *All public repositories under this profile contain clean-room specifications, ADRs, and synthetic benchmarks. Production source code for Fission Engine and Titan V3 remains private.*
